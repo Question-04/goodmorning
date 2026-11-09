@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Rasmalai 💙💗 — Good Morning</title>
-    <meta name="description" content="A blue-pink love morning made just for Rasmalai." />
+    <title>Rasmalai 💙💗 — I Love You So Much</title>
+    <meta name="description" content="A little love world made for my kuchupuchu, my Rasmalai, my pyara sa bachaa." />
     <meta name="theme-color" content="#E8F2FF" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Rasmalai" />
@@ -51,120 +51,100 @@
       <!-- 1 Welcome -->
       <section class="screen is-active" id="screen-welcome">
         <div class="card">
-          <p class="chip">good morning love edition ✨</p>
-          <h1>Good Morninggg,<br /><span>Rasmalai</span> 💙💗</h1>
+          <p class="chip">made with so much love ✨</p>
+          <h1>
+            Hi <span id="nickRotate">my kuchupuchu</span> 💙💗
+          </h1>
           <p class="lead">
-            Aaj ka morning sirf tumhare liye banaya hai…<br />
-            thoda love, thoda play, thoda magic. 🥺🤍
+            Yeh pura chhota sa world sirf tumhare liye hai…<br />
+            kyunki I love you so much. 🥺🤍
           </p>
-          <button class="btn" type="button" data-go="garden">
-            ☀️ Begin this morning
+          <button class="btn" type="button" data-go="map">
+            💗 Enter my heart
           </button>
         </div>
       </section>
 
-      <!-- 2 Wish Garden -->
-      <section class="screen" id="screen-garden" hidden>
+      <!-- 2 Love map -->
+      <section class="screen" id="screen-map" hidden>
         <div class="card">
-          <h2>🌷 Plant three wishes for today</h2>
-          <p class="hint">Tap any petal — each one grows a little wish for you.</p>
-          <div class="wish-garden" id="wishGarden">
-            <button class="petal" type="button" data-wish="May your morning feel light and easy. ☁️💗">🌸 Light</button>
-            <button class="petal" type="button" data-wish="May someone think of you today. 💙">🌼 Care</button>
-            <button class="petal" type="button" data-wish="May your smile come back easily today. 🤭✨">🌺 Smile</button>
-            <button class="petal" type="button" data-wish="May your heart feel safe and chosen. 🫶🏻">💮 Safety</button>
-            <button class="petal" type="button" data-wish="May today feel brighter just because you’re in it. 🌷">🌻 Joy</button>
-            <button class="petal" type="button" data-wish="May you remember: you are my favorite gift. 🎁💗">🌹 Gift</button>
+          <h2>🗺️ Reasons I love you</h2>
+          <p class="hint">Tap the hearts — open any 4 to keep going.</p>
+          <div class="love-map" id="loveMap">
+            <button class="map-heart" type="button" data-reason="Tumhari smile… woh mera favourite peace feel hoti hai. 💗">💗</button>
+            <button class="map-heart" type="button" data-reason="Tumhare saath baatein karna… time ruk jata hai. 🤭">💙</button>
+            <button class="map-heart" type="button" data-reason="Tum mere liye safe feel karte ho — that’s rare, and I hold it close. 🤍">✨</button>
+            <button class="map-heart" type="button" data-reason="My kuchupuchu… even your silly moods make me grin. 🫣">🌷</button>
+            <button class="map-heart" type="button" data-reason="Tum meri Rasmalai ho — sweet, warm, and mine in the best way. 🍮💗">🤍</button>
+            <button class="map-heart" type="button" data-reason="My pyara sa bachaa… I love you more than these little hearts can hold. 💙">💖</button>
           </div>
-          <div class="wish-jar" id="wishJar" aria-live="polite">
-            <p class="jar-title">your wish jar</p>
-            <ul class="jar-list" id="jarList"></ul>
-            <p class="jar-count" id="jarCount">0 / 3 planted</p>
+          <div class="reason-box" id="reasonBox" hidden aria-live="polite">
+            <p id="reasonText"></p>
           </div>
+          <p class="progress" id="mapProgress">0 / 4 opened</p>
           <button class="btn" type="button" data-go="moments" id="toMoments" hidden>
-            Next →
+            Our moments →
           </button>
         </div>
       </section>
 
-      <!-- 3 Little moments (flip cards) -->
+      <!-- 3 Us moments -->
       <section class="screen" id="screen-moments" hidden>
-        <div class="card">
-          <h2>🫧 Little moments with me</h2>
-          <p class="hint">Tap a card to flip it — a tiny activity waits inside.</p>
-          <div class="flip-grid" id="flipGrid">
-            <button class="flip-card" type="button" data-done="false">
-              <span class="face front">🪞 Mirror kindness</span>
-              <span class="face back">Look at yourself and whisper: “I’m enough.” Because you are. 💗</span>
-            </button>
-            <button class="flip-card" type="button" data-done="false">
-              <span class="face front">🌤️ Sky peek</span>
-              <span class="face back">Look at the sky once for me… and know I’m thinking of you under the same sky. ☁️💙</span>
-            </button>
-            <button class="flip-card" type="button" data-done="false">
-              <span class="face front">🫧 Deep breath</span>
-              <span class="face back">One deep breath in… and out. That’s us sharing a calm second. 🤍</span>
-            </button>
-            <button class="flip-card" type="button" data-done="false">
-              <span class="face front">🍓 Tiny treat</span>
-              <span class="face back">Eat or drink something cute for yourself. You deserve sweetness. 🍮✨</span>
-            </button>
-            <button class="flip-card" type="button" data-done="false">
-              <span class="face front">💭 Us memory</span>
-              <span class="face back">Think of one moment with me that made you smile. Keep it close today. 🤭💗</span>
-            </button>
-            <button class="flip-card" type="button" data-done="false">
-              <span class="face front">💌 Heart tap</span>
-              <span class="face back">Place a hand on your heart. That’s where you matter to me the most. 🫶🏻💙</span>
-            </button>
+        <div class="card moments-card">
+          <h2>📸 Us, being us</h2>
+          <p class="hint">Swipe through our little world.</p>
+          <div class="moment-stage">
+            <button class="nav-btn prev" type="button" id="momentPrev" aria-label="Previous">‹</button>
+            <figure class="moment-frame" id="momentFrame">
+              <img id="momentImg" src="moments/01-close.jpg" alt="Us together" />
+              <figcaption id="momentCaption"></figcaption>
+            </figure>
+            <button class="nav-btn next" type="button" id="momentNext" aria-label="Next">›</button>
           </div>
-          <p class="progress" id="momentProgress">0 / 4 opened</p>
-          <button class="btn" type="button" data-go="letter" id="toLetter" hidden>
-            Open the love letter →
+          <div class="dots" id="momentDots" aria-hidden="true"></div>
+          <button class="btn" type="button" data-go="letter" id="toLetter">
+            Open my letter →
           </button>
         </div>
       </section>
 
-      <!-- 4 Envelope Letter -->
+      <!-- 4 Letter -->
       <section class="screen" id="screen-letter" hidden>
         <div class="letter-stage">
           <button class="envelope" type="button" id="envelopeBtn" aria-expanded="false">
             <span class="env-stamp">💙</span>
             <span class="env-seal">♡</span>
             <span class="env-title">for my Rasmalai</span>
-            <span class="env-hint">tap to open your letter</span>
+            <span class="env-hint">tap to open</span>
           </button>
 
           <article class="love-letter" id="loveLetter" hidden>
-            <p class="ll-kicker">💌 a morning letter, just for you</p>
-            <h2 class="ll-name">My Rasmalai,</h2>
+            <p class="ll-kicker">💌 just for you</p>
+            <h2 class="ll-name">My kuchupuchu,</h2>
             <div class="ll-body">
               <p>
-                Kal se mera dil thoda differently beat kar raha hai… kyunki tumne kaha tum mujhe like karne lagi ho. Ab din thoda zyada bright lagta hai. 🥺✨
+                I love you so much. Itna ke kabhi-kabhi words chhote lagte hain… but still, I want you to feel it every time you open this.
               </p>
               <p>
-                Tum mere liye bahut important ho. Tumhari smile, tumhari baatein, tumhara hona — sab mera favourite place feel hota hai.
+                Tum mere liye bahut important ho. Tumhari baatein, tumhara hona, tumhara pyara sa bachaa wala side — sab mera favourite place hai.
               </p>
               <p>
-                Tum bahut special ho. Aur haan, tum meri <em>bestest gift</em> ho — the one I didn’t even know I was waiting for. 🎁💗
+                My Rasmalai… thank you for liking me, for staying close, for being you. Main yahan hoon — with a whole heart that keeps choosing you.
               </p>
-              <p>
-                Thank you for liking me. Thank you for being you.
-              </p>
-              <p class="ll-end">Aaj sirf itna yaad rakhna — you matter so much to me. 🤍💙</p>
+              <p class="ll-end">Aaj sirf itna yaad rakhna — you are so deeply loved. 🤍💙💗</p>
             </div>
-            <button class="btn" type="button" data-go="constellation">
-              ✨ One last sky →
+            <button class="btn" type="button" data-go="finale">
+              One last hug →
             </button>
           </article>
         </div>
       </section>
 
-      <!-- 5 Constellation finale -->
-      <section class="screen" id="screen-constellation" hidden>
+      <!-- 5 Finale -->
+      <section class="screen" id="screen-finale" hidden>
         <div class="card sky-card">
-          <h2>🌌 Light our little sky</h2>
-          <p class="hint">Tap the hearts to light them up.</p>
+          <h2>🫂 Come here…</h2>
+          <p class="hint">Tap the hearts. Let the love land.</p>
           <div class="constellation" id="constellation">
             <button class="star-heart" type="button" aria-label="Light a heart">💗</button>
             <button class="star-heart" type="button" aria-label="Light a heart">💙</button>
@@ -173,16 +153,12 @@
             <button class="star-heart" type="button" aria-label="Light a heart">🌷</button>
           </div>
           <div class="finale" id="finale" hidden>
-            <p class="finale-line">Okay… now smile for me. 🤭</p>
-            <p class="finale-line">
-              Because you saying you like me yesterday… still has me smiling. 🫣💗
-            </p>
-            <p class="finale-final">
-              Have a really good morning, Rasmalai. 💙❤️
-            </p>
-            <div class="finale-bloom" aria-hidden="true">💙 💗 ✨ 🌷 🤍</div>
+            <p class="finale-line">Okay my pyara sa bachaa… smile for me. 🤭</p>
+            <p class="finale-line">I love you so much — more than a website can hold, but this is my little try. 🫣💗</p>
+            <p class="finale-final">You’re my kuchupuchu. My Rasmalai. My favourite person. 💙❤️</p>
+            <div class="finale-bloom" id="nickRain" aria-hidden="true"></div>
             <button class="btn soft" type="button" id="restartBtn">
-              🔁 Wanna start again?
+              🔁 Wanna feel loved again?
             </button>
             <div class="flirty" id="flirtyBox" hidden>
               <p id="flirtyToast"></p>

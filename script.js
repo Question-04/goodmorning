@@ -2,31 +2,64 @@ const burst = document.getElementById("burst");
 const musicToggle = document.getElementById("musicToggle");
 const sparkles = document.getElementById("sparkles");
 const floaters = document.getElementById("floaters");
-const jarList = document.getElementById("jarList");
-const jarCount = document.getElementById("jarCount");
+const reasonBox = document.getElementById("reasonBox");
+const reasonText = document.getElementById("reasonText");
+const mapProgress = document.getElementById("mapProgress");
 const toMoments = document.getElementById("toMoments");
-const toLetter = document.getElementById("toLetter");
-const momentProgress = document.getElementById("momentProgress");
+const momentImg = document.getElementById("momentImg");
+const momentCaption = document.getElementById("momentCaption");
+const momentDots = document.getElementById("momentDots");
+const momentPrev = document.getElementById("momentPrev");
+const momentNext = document.getElementById("momentNext");
 const envelopeBtn = document.getElementById("envelopeBtn");
 const loveLetter = document.getElementById("loveLetter");
 const finale = document.getElementById("finale");
+const nickRain = document.getElementById("nickRain");
 const restartBtn = document.getElementById("restartBtn");
 const flirtyBox = document.getElementById("flirtyBox");
 const flirtyToast = document.getElementById("flirtyToast");
 const confirmRestartBtn = document.getElementById("confirmRestartBtn");
+const nickRotate = document.getElementById("nickRotate");
 
 let audioCtx = null;
 let ambientNodes = [];
 let musicOn = false;
-const planted = new Set();
-const openedMoments = new Set();
+const openedHearts = new Set();
 const litStars = new Set();
+let momentIndex = 0;
+
+const nicknames = ["my kuchupuchu", "my Rasmalai", "my pyara sa bachaa"];
+
+const moments = [
+  {
+    src: "moments/01-close.jpg",
+    caption: "This closeness… my favourite place with you. 💗",
+  },
+  {
+    src: "moments/02-hands.jpg",
+    caption: "Your hand in mine. That’s home, my kuchupuchu. 🤍",
+  },
+  {
+    src: "moments/03-cafe.jpg",
+    caption: "Us being silly and happy — I love this version of us. 🤭",
+  },
+  {
+    src: "moments/04-hearts.jpg",
+    caption: "My Rasmalai right next to me. Always choose this. 💙",
+  },
+  {
+    src: "moments/05-green.jpg",
+    caption: "Your smile next to mine… my pyara sa bachaa. 🌷",
+  },
+];
 
 const flirtyLines = [
-  "Hehe caught you pressing again… matlab pasand aa gaya na, my cutuu sa bachaa? 🫣💙",
-  "Aww so you liked this love morning too, ahaaa? 🤭💗 My cutuu sa bachaa… one more round? ✨",
-  "Ufff bilkul… my cutuu sa bachaa wants one more round of butterflies. Ready? 💗💙",
+  "Hehe caught you pressing again… matlab pasand aa gaya na, my kuchupuchu? 🫣💙",
+  "Aww so you liked feeling loved again, ahaaa? 🤭💗 My pyara sa bachaa… one more round? ✨",
+  "Ufff bilkul… my Rasmalai wants another walk through my heart. Ready? 💗💙",
 ];
+
+const rainNames = ["kuchupuchu", "Rasmalai", "pyara sa bachaa", "💙", "💗", "✨"];
 
 function showScreen(id) {
   document.querySelectorAll(".screen").forEach((screen) => {
@@ -44,42 +77,90 @@ document.querySelectorAll("[data-go]").forEach((btn) => {
   });
 });
 
-/* Wish garden */
-document.querySelectorAll(".petal").forEach((petal) => {
-  petal.addEventListener("click", () => {
-    if (planted.has(petal) || planted.size >= 3) return;
-    planted.add(petal);
-    petal.classList.add("is-picked");
-    const li = document.createElement("li");
-    li.textContent = petal.dataset.wish;
-    jarList.appendChild(li);
-    jarCount.textContent = `${planted.size} / 3 planted`;
-    celebrate(petal, ["🌸", "💗", "💙"]);
-    if (planted.size >= 3) toMoments.hidden = false;
+/* Nickname rotation on welcome */
+let nickIndex = 0;
+window.setInterval(() => {
+  if (!nickRotate) return;
+  nickIndex = (nickIndex + 1) % nicknames.length;
+  nickRotate.textContent = nicknames[nickIndex];
+}, 2200);
+
+/* Love map */
+document.querySelectorAll(".map-heart").forEach((heart) => {
+  heart.addEventListener("click", () => {
+    if (openedHearts.has(heart)) {
+      reasonText.textContent = heart.dataset.reason;
+      reasonBox.hidden = false;
+      return;
+    }
+    openedHearts.add(heart);
+    heart.classList.add("is-open");
+    reasonText.textContent = heart.dataset.reason;
+    reasonBox.hidden = false;
+    const count = Math.min(openedHearts.size, 4);
+    mapProgress.textContent = `${count} / 4 opened`;
+    celebrate(heart, ["💗", "💙", "✨"]);
+    if (openedHearts.size >= 4) toMoments.hidden = false;
   });
 });
 
-/* Soft moments */
-document.querySelectorAll(".flip-card").forEach((card, index) => {
-  card.addEventListener("click", () => {
-    if (card.classList.contains("is-open")) return;
-    card.classList.add("is-open");
-    card.dataset.done = "true";
-    openedMoments.add(index);
-    momentProgress.textContent = `${openedMoments.size} / 4 opened`;
-    celebrate(card, ["🫧", "💗", "✨"]);
-    if (openedMoments.size >= 4) toLetter.hidden = false;
+/* Moments carousel */
+function renderMoment(index) {
+  momentIndex = (index + moments.length) % moments.length;
+  const moment = moments[momentIndex];
+  momentImg.src = moment.src;
+  momentImg.alt = moment.caption;
+  momentCaption.textContent = moment.caption;
+  [...momentDots.children].forEach((dot, i) => {
+    dot.classList.toggle("is-active", i === momentIndex);
   });
+}
+
+moments.forEach((_, i) => {
+  const dot = document.createElement("span");
+  if (i === 0) dot.classList.add("is-active");
+  momentDots.appendChild(dot);
+});
+renderMoment(0);
+
+momentPrev.addEventListener("click", () => {
+  renderMoment(momentIndex - 1);
+  celebrate(momentPrev, ["💗", "✨"]);
 });
 
-/* Envelope letter */
+momentNext.addEventListener("click", () => {
+  renderMoment(momentIndex + 1);
+  celebrate(momentNext, ["💙", "✨"]);
+});
+
+let touchStartX = 0;
+const momentFrame = document.getElementById("momentFrame");
+momentFrame.addEventListener(
+  "touchstart",
+  (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+  },
+  { passive: true }
+);
+momentFrame.addEventListener(
+  "touchend",
+  (e) => {
+    const dx = e.changedTouches[0].screenX - touchStartX;
+    if (Math.abs(dx) < 40) return;
+    if (dx < 0) renderMoment(momentIndex + 1);
+    else renderMoment(momentIndex - 1);
+  },
+  { passive: true }
+);
+
+/* Envelope */
 envelopeBtn.addEventListener("click", () => {
   celebrate(envelopeBtn, ["💌", "💙", "💗"]);
   envelopeBtn.hidden = true;
   loveLetter.hidden = false;
 });
 
-/* Constellation */
+/* Finale hearts */
 document.querySelectorAll(".star-heart").forEach((star, index) => {
   star.addEventListener("click", () => {
     if (star.classList.contains("is-lit")) return;
@@ -88,6 +169,7 @@ document.querySelectorAll(".star-heart").forEach((star, index) => {
     celebrate(star, ["✨", "💗", "💙"]);
     if (litStars.size >= 5) {
       finale.hidden = false;
+      nickRain.innerHTML = rainNames.map((n) => `<span>${n}</span>`).join("");
       celebrate(finale, ["💙", "💗", "✨", "🌷", "🤍"]);
     }
   });
@@ -103,25 +185,22 @@ restartBtn.addEventListener("click", () => {
 });
 
 confirmRestartBtn.addEventListener("click", () => {
-  planted.clear();
-  openedMoments.clear();
+  openedHearts.clear();
   litStars.clear();
-  jarList.innerHTML = "";
-  jarCount.textContent = "0 / 3 planted";
+  momentIndex = 0;
+  renderMoment(0);
+  mapProgress.textContent = "0 / 4 opened";
+  reasonBox.hidden = true;
+  reasonText.textContent = "";
   toMoments.hidden = true;
-  toLetter.hidden = true;
-  momentProgress.textContent = "0 / 4 opened";
-  document.querySelectorAll(".petal").forEach((p) => p.classList.remove("is-picked"));
-  document.querySelectorAll(".flip-card").forEach((c) => {
-    c.classList.remove("is-open");
-    c.dataset.done = "false";
-  });
+  document.querySelectorAll(".map-heart").forEach((h) => h.classList.remove("is-open"));
   document.querySelectorAll(".star-heart").forEach((s) => s.classList.remove("is-lit"));
   envelopeBtn.hidden = false;
   loveLetter.hidden = true;
   finale.hidden = true;
   flirtyBox.hidden = true;
   flirtyToast.textContent = "";
+  nickRain.innerHTML = "";
   restartBtn.hidden = false;
   celebrate(confirmRestartBtn, ["💗", "💙", "✨"]);
   showScreen("welcome");
