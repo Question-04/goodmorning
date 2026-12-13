@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+:root {
+  --cream: #fff8f0;
+  --baby-pink: #f8d7da;
+  --dusty-rose: #d88c9a;
+  --burgundy: #862d42;
+  --peach: #ffe4d6;
+  --ink: #5c3a42;
+  --ink-soft: #8a6570;
+  --paper: #fffaf4;
+  --seal: #9b2d45;
+}
+
+@theme inline {
+  --color-cream: var(--cream);
+  --color-baby-pink: var(--baby-pink);
+  --color-dusty-rose: var(--dusty-rose);
+  --color-burgundy: var(--burgundy);
+  --color-peach: var(--peach);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-paper: var(--paper);
+  --color-seal: var(--seal);
+  --font-script: var(--font-great-vibes);
+  --font-serif: var(--font-cormorant);
+  --font-hand: var(--font-caveat);
+  --font-display: var(--font-playfair);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  min-height: 100dvh;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-cormorant), Georgia, serif;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--dusty-rose) 40%, white);
+}
+
+.paper-texture {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(248, 215, 218, 0.45), transparent 45%),
+    radial-gradient(ellipse at 90% 80%, rgba(255, 228, 214, 0.5), transparent 40%),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(134, 45, 66, 0.015) 2px,
+      rgba(134, 45, 66, 0.015) 3px
+    );
+}
+
+.scrapbook-section {
+  position: relative;
+  width: min(440px, 100%);
+  margin-inline: auto;
+  padding: 1.75rem 1rem 2rem;
+}
+
+@media (min-width: 640px) {
+  .scrapbook-section {
+    width: min(560px, 100%);
+    padding: 2.5rem 1.15rem;
+  }
+}
+
+.polaroid {
+  background: #fffefb;
+  padding: 0.45rem 0.45rem 1.5rem;
+  box-shadow:
+    0 10px 30px rgba(134, 45, 66, 0.12),
+    0 1px 0 rgba(255, 255, 255, 0.8) inset;
+  border: 1px solid rgba(216, 140, 154, 0.35);
+}
+
+.polaroid figcaption {
+  font-family: var(--font-caveat), cursive;
+  font-size: 1.05rem;
+  text-align: center;
+  color: var(--burgundy);
+  margin-top: 0.4rem;
+  line-height: 1.2;
+  padding-inline: 0.15rem;
+}
+
+@media (min-width: 640px) {
+  .polaroid {
+    padding: 0.55rem 0.55rem 2.1rem;
+  }
+
+  .polaroid figcaption {
+    font-size: 1.25rem;
+    margin-top: 0.55rem;
+  }
+}
+
+.btn-rose {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: 100%;
+  max-width: 22rem;
+  min-height: 3rem;
+  padding: 0.95rem 1.2rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #862d42, #d88c9a);
+  color: #fff8f0;
+  font-family: var(--font-caveat), cursive;
+  font-size: 1.25rem;
+  letter-spacing: 0.01em;
+  box-shadow: 0 12px 28px rgba(134, 45, 66, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (min-width: 640px) {
+  .btn-rose {
+    font-size: 1.35rem;
+    padding: 0.95rem 1.35rem;
+  }
+}
+
+.btn-rose:active {
+  transform: scale(0.98);
+}
+
+.btn-ghost {
+  appearance: none;
+  border: 1.5px solid rgba(134, 45, 66, 0.35);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 22rem;
+  min-height: 3rem;
+  padding: 0.85rem 1.2rem;
+  border-radius: 999px;
+  background: rgba(255, 248, 240, 0.85);
+  color: var(--burgundy);
+  font-family: var(--font-caveat), cursive;
+  font-size: 1.2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

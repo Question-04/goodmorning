@@ -1,2 +1,4 @@
 [build]
-  publish = "."
+  base = "birthday-eve-app"
+  command = "npm run build"
+  publish = "out"
